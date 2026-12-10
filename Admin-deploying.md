@@ -71,6 +71,8 @@ CI publishes the image `ghcr.io/elaktrato/qinqin` on pushes to `main` and on `v*
 
 **For production pin a `v*` tag** in `QINQIN_IMAGE` rather than `latest`, so a redeploy never changes the version by surprise.
 
+From v0.11.0 every published image is signed with Sigstore cosign by the release workflow (keyless, on its digest). Check the signature before you deploy, and pin the digest you checked: [Verifying the image](Admin-hardening#verifying-the-image).
+
 Every `v*` tag also gets a **GitHub Release** on the repository's Releases page, created automatically once the image is pushed. Its text is `docs/releases/<tag>.md` when that file exists, otherwise GitHub's generated notes; a tag with a hyphen (for example `v0.6.0-rc1`) becomes a pre-release. Read a release's notes before upgrading to it ([Upgrading](Admin-upgrading)).
 
 The published image is the full build:
@@ -79,8 +81,9 @@ The published image is the full build:
 - The Kanji alive example-word audio (about +70 MB, 10,156 Japanese clips, CC BY 4.0).
 - The stroke-order data pack (`/opt/qinqin/strokes`, about 13 MB). It is a pack, not part of the web app, whose build shrank from about 50 MB to about 3 MB.
 - The Japanese stroke-order pack (`/opt/qinqin/kanjivg`, about 7 MB, KanjiVG, CC BY-SA 3.0), cloned at image build from a pinned commit; `--build-arg WITH_KANJIVG=0` leaves it out (the kana Write mode then stays hidden).
+- The speech engine of the natural voice (`/usr/libexec/qinqin/qinqin-speech` and Alpine's ONNX Runtime, about +58 MB, about 21 MB to download), without any voice model ([below](#the-natural-voice)).
 
-Self-builds can leave the first two out with `docker build --build-arg WITH_OCR=0 .` and `--build-arg WITH_AUDIO=0`; the server starts normally and the features show as unavailable. Details in [AI providers and offline OCR](Admin-AI-and-OCR) and [Development](Development).
+Self-builds can leave the first two out with `docker build --build-arg WITH_OCR=0 .` and `--build-arg WITH_AUDIO=0`, and the speech engine with `--build-arg WITH_SPEECH=0`; the server starts normally and the features show as unavailable. Details in [AI providers and offline OCR](Admin-AI-and-OCR) and [Development](Development).
 
 The project's package `ghcr.io/elaktrato/qinqin` is public: `docker pull` needs no login. Check from the server with `docker pull ghcr.io/elaktrato/qinqin:v0.6.0`.
 
@@ -88,6 +91,16 @@ The project's package `ghcr.io/elaktrato/qinqin` is public: `docker pull` needs 
 
 - make the package public: GitHub profile, Packages, `qinqin`, Package settings, Change visibility, Public; or
 - keep it private and give Portainer a login: Registries, Add registry, GitHub Container Registry, your GitHub username and a personal access token with only the `read:packages` scope; then select that registry when you create the stack.
+
+### The natural voice
+
+The image carries the speech engine (`WITH_SPEECH=1` is the default for as long as CI's image scan finds no unfixed HIGH or CRITICAL issue in its packages), but no voice: it is inert until an administrator installs a speech pack (Server admin → Packs → Available to install; the server downloads about 110 MB for Japanese, 128 MB for Chinese) and the switch in Server admin → Speech is on. Until a learner asks for a clip no process runs and no port opens. Plan for it before you install a pack:
+
+- **Memory:** about 400 MB per language while its model is loaded (0.3 to 0.4 GB measured); a language unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`). With both languages in use at once, allow about 0.8 GB on top of the server. If you set `mem_limit` in the compose file, leave room for it.
+- **CPU:** about a second of CPU per new word at the default two threads (`QINQIN_SPEECH_THREADS`); a word played before comes from the clip cache. The queue and the per-user limits keep a busy server from being swamped ([the natural voice](Admin-data-packs#the-natural-voice-speech-packs)).
+- **Disk:** about 138 MB (Japanese) and 128 MB (Chinese) under `/data/packs/speech`, plus the clip cache (500 MB at most by default, `QINQIN_SPEECH_CACHE_MB`). Neither is in server backups; both are fetched or made again.
+- **No internet on the server:** set `QINQIN_PACK_FETCH=off` and install the packs with `qinqin packs fetch` on another machine and `qinqin seed --packs` ([the command line](Admin-backup-and-recovery#the-command-line)).
+- **Small servers** can simply leave the packs uninstalled, or build with `--build-arg WITH_SPEECH=0`.
 
 ## Deploying with Portainer
 
@@ -132,7 +145,7 @@ The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqi
 - Create a deck and a flashcard.
 - If you set `QINQIN_SECRET`, the container log shows `AI: QINQIN_SECRET ok`. With `QINQIN_AI_PROVIDER` unset, Settings → AI lists the providers and shows a key as storable; saving a key makes it the active provider, and a journal review works.
 - Over HTTPS, `curl -sI https://<host>/service-worker.js` shows `Cache-Control: no-cache` and a JavaScript content type, and `/manifest.webmanifest` is `application/manifest+json`. A proxy that caches or rewrites them breaks installing the app and updates.
-- Settings → Data lists the installed packs, each with its data package ("revision …, ready"); right after the first start it may say "Packages are being built" for about a minute.
+- Server admin → Packs lists the installed packs, each with its data package ("revision …, ready"); right after the first start it may say "Packages are being built" for about a minute.
 
 ## Next
 

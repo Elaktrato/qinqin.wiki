@@ -45,7 +45,11 @@ time.
 - **Script:** the unit's hanzi or kanji, and a link to the [Scripts trainer](Scripts-trainer) for kana.
 - **Grammar:** a [grammar lesson](Grammar-lessons) and its fill-the-gap exercises; it counts as a grammar run too.
 - **Practice:** a mixed round over the unit's words (meaning, word, and listening when your device has a voice).
-- **Listening** and **speaking:** hear a word and pick it; hear it and say it.
+- **Listening** and **speaking:** hear a word and pick it; hear it and say it. A listening lesson needs a voice for
+  the language: the AI voice, or a voice on your device (Settings → Sound and speaking). Without one, listening
+  lessons are left out of the path, its counts and the unit's progress (a unit is done without them), and the course
+  page says so once; they appear as soon as a voice is there. A lesson or unit with nothing to practise is never on
+  the path.
 - **Reading:** the unit's text, with the reading over every word you have not met yet and their meanings below; the
   translation is a tap away.
 
@@ -99,7 +103,7 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
   - **I'm new to <language>:** **Start the course** at its first lesson, and **Also add the Starter words** (the
     picture words of [Starter mode](Settings-tour), which the course does not include) with Starter mode on.
   - **I know some already:** **Find your place** (below), or **Tell us which levels you know** (the level
-    declaration in Settings → Study).
+    declaration in Settings → Study → What you already know).
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
   card, a known word or a finished lesson, or when you choose **Not now** (on this device).
@@ -122,6 +126,6 @@ units whose words were loaded while you were online (the current unit and the ne
 Android app shows the same pages.
 
 Courses is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. It is
-a section of the bottom bar (under **More** until you pin it in Settings → Layout).
+one of the Study place's tiles; you can also pin it to the bottom bar in Settings → Appearance and layout → Home and navigation.
 
 For developers: [Courses data model](Courses-data-model).

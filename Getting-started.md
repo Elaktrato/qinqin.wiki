@@ -18,18 +18,29 @@ Rules for new accounts: a password of at least 12 characters (an administrator m
 
 If you have forgotten your password and the server has email set up, the sign-in page offers a reset link by mail. Otherwise ask an administrator for a reset link.
 
+## Setup
+
+A new account goes on to **Setup**, four short steps (you can change everything later in Settings):
+
+1. **What are you learning?** Pick one or more languages; each is its own workspace. Pick the app's language too.
+2. **Where are you starting?** For each language: *Brand new*, *I know some already* (choose the level you know: its words and the levels below count as known, as under Settings → Study → What you already know) or *Find my level* (the placement test opens when Setup ends).
+3. **How much a day?** A daily goal of 10, 20 or 40 minutes of study. In the Android app you can also turn on a reminder on that phone.
+4. **What do you want to use?** Switch off the features you do not need (Settings → Features). Decks, the dictionary and Community stay on.
+
+An account whose workspaces are all gone sees **Make your first workspace** on the home page, which opens Setup.
+
 ## The home page and the menus
 
-After signing in you land on the home page: a greeting, today's date, a search box and your widgets. A new account shows the activity heatmap, the flashcards summary, the daily goal and this week; choose and order them under Settings → Home. A widget that does not apply to the current workspace's language is left out.
+After signing in you land on the home page: a greeting, today's date, a search box and your widgets. A new account shows the activity heatmap, the flashcards summary, the daily goal and this week; choose and order them under Settings → Appearance and layout → Home and navigation. A widget that does not apply to the current workspace's language is left out.
 
 The top bar (on a phone, the menu) leads to Search, Decks, Reader, Journal, Grammar and Stats; the flag switches workspace and your avatar opens Settings, the theme switch, Sources and Sign out. [Finding your way](Finding-your-way) describes the frame in detail.
 
 ## A first ten minutes
 
 0. Optional, and the home page offers it on an empty workspace: under Settings → Study → **What you already know**, mark the levels you can already read (or take the short placement test) so that known words are not treated as new ([Settings tour](Settings-tour#study)).
-1. Search for a word you know ([Searching and entries](Searching-and-entries)) and press **Add to deck** on its entry. Or open **Decks** and press **Add** on a starter or level deck to copy a whole list of words in one click ([Decks, limits and vacation](Flashcards-decks-limits-vacation)).
-2. Press **Study** on a deck, or **Study** on the home page's flashcards widget, keep the defaults and press **Start studying** in the study modal ([Flashcards: study sessions](Flashcards-study-sessions)).
+1. Search for a word you know ([Searching and entries](Searching-and-entries)) and press **+** (Add to deck) on its entry. Or open **Decks** and press **Add** on a starter or level deck to copy a whole list of words in one click ([Decks, limits and vacation](Flashcards-decks-limits-vacation)).
+2. Press **Study** on a deck, or **Study all** on the home page, keep the defaults and press **Start studying** in the study modal ([Flashcards: study sessions](Flashcards-study-sessions)).
 3. Open a book in the [Reader](Reader), or a lesson in [Grammar](Grammar-lessons), and look words up as you go.
 4. Optional: check your time zone under Settings → Study, so that "today" matches your day ([Settings tour](Settings-tour#study)).
-5. Optional: pick your colours under Settings → Appearance ([Appearance and themes](Appearance-and-themes)) and your interface language under Settings → Account → Language.
+5. Optional: pick your colours under Settings → Appearance and layout ([Appearance and themes](Appearance-and-themes)) and your interface language under Settings → Account → Language.
 6. Optional: add an authenticator app for two-step sign-in ([Accounts and sign-in](Accounts-and-sign-in)).

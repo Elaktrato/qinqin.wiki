@@ -27,16 +27,19 @@ The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`):
 | [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (`kanjidic2`) | Kanji readings, meanings, stroke counts, radicals | CC BY-SA 4.0 (EDRDG) |
 | [Jiten frequency list](https://jiten.moe/frequency-dictionaries) (`jiten-frequency`) | Japanese word frequency ranks (converted to CSV, ranks unmodified) | CC BY-SA 4.0 (Jitensoft) |
 | [KanjiVG](https://kanjivg.tagaini.net) (`kanjivg-components`) | The parts each kanji is drawn from (6,312 kanji), derived from KanjiVG r20260714, for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence |
+| [UniDic](https://clrd.ninjal.ac.jp/unidic/) (`unidic-pitch`) | Japanese pitch accents (the downstep of 213,356 written forms and readings), the accent types of UniDic 2.1.2 | BSD 3-clause (© The UniDic Consortium) |
 | HSK 3.0 characters (`hsk-chars`) | The official characters to recognise (认读字) per level, HSK 1–6 and 7–9 (3,088 characters) | No reuse licence granted; see "The HSK lists" |
 | HSK 3.0 words (`hsk-words`) | The official word list, HSK 1–6 and 7–9 (11,000 rows, 10,959 entries; edition 2025-11, effective 2026-07) | No reuse licence granted; see "The HSK lists" |
 | Jōyō grades (`joyo-grades`) | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary), derived from KANJIDIC2 | CC BY-SA 4.0 (EDRDG) |
 | 通用规范汉字表 (`tgh-chars`) | The 2013 standard characters list in three levels (3,500 / 3,000 / 1,605), derived from Unihan's `kTGH` | Unicode License v3 |
 | JLPT words (`jlpt-words`) | Approximate JLPT vocabulary levels ≈ N5 to ≈ N1 (9,989 words): Jonathan Waller's levels (tanos.co.uk, via OpenJLPT) for the words on his lists, a reviewed core list of N5/N4 textbook words, and qinqin's estimate for the rest | CC BY-SA 4.0 (Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0) |
 | JLPT kanji (`jlpt-kanji`) | Approximate N5–N1 kanji levels: Jonathan Waller's lists (tanos.co.uk, via OpenJLPT), the kanji he omits at the level of his easiest word written with them when that is N3 or harder (頃, 謎 …), the rest placed from KANJIDIC2 (one reviewed correction: 暑 N4) | CC BY-SA 4.0 (OpenJLPT, EDRDG; Waller's levels CC BY, credit tanos.co.uk) |
-| Short meanings (JLPT words, Waller via OpenJLPT) (`ja-glosses-openjlpt`) | Jonathan Waller's short English meaning of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup, JMdict in full on the word page (#373) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY, credit tanos.co.uk |
+| Short meanings (JLPT words, Waller via OpenJLPT) (`ja-glosses-openjlpt`) | Jonathan Waller's short English meaning of 7,811 JLPT words, on Japanese cards, in the lookup popup and on the word page where the learner places it in the dictionary order (#373, #503), and the one meaning of lists | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY, credit tanos.co.uk |
 | Spanish–English demo dictionary (`es-demo`) | A hand-written sample | CC0 1.0 |
 | Chinese grammar (HSK-aligned) (`zh-grammar`) | Grammar lessons ≈ HSK 1 to 7–9, written for qinqin; the HSK 3.0 syllabus grammar outline is used as a topic index only, no syllabus text is reproduced | CC BY 4.0 (the lessons) |
 | Japanese grammar (≈ JLPT levels) (`ja-grammar`) | Grammar lessons ≈ N5 to N1, written for qinqin; the choice and order of points are qinqin's own | CC BY 4.0 |
+
+UniDic's licence lets you use the accent data under the BSD 3-clause licence. NINJAL's download page also asks anyone who uses its dictionaries **for profit** to contact its Corpus Development Centre first; this is a request on their page, not a licence term. If you run a qinqin server commercially, read [UniDic's page](https://clrd.ninjal.ac.jp/unidic/) and contact them; if you only run it for yourself, a family, a class or a club, nothing more is needed.
 
 The dictionary files are redistributed **unmodified**; the Jiten list is a conversion of the published file with unmodified ranks; the level lists are converted from pinned upstream files by `scripts/prepare-level-packs.mjs` and `scripts/prepare-standard-levels.mjs` and, for HSK, from the official syllabus by `scripts/prepare-hsk-syllabus.mjs`.
 
@@ -69,7 +72,7 @@ The HSK packs include only the word list and the list of characters to recognise
 
 ## JLPT levels and vocabulary
 
-The JLPT has published no official kanji or vocabulary list since 2010, so the levels are approximate and labelled that way. Both JLPT packs follow [Jonathan Waller's JLPT Resources](https://www.tanos.co.uk/jlpt/), the community lists most learning tools use, which his site licenses under Creative Commons BY (credit his site; a link would be nice), read from [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0, a cleaned-up copy linked to JMdict). The packs credit both and are CC BY-SA 4.0.
+The JLPT has published no official kanji or vocabulary list since 2010, so the levels are approximate and labelled that way. Both JLPT packs follow [Jonathan Waller's JLPT Resources](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/), the community lists most learning tools use, which his site licenses under Creative Commons BY (credit his site; a link would be nice), read from [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0, a cleaned-up copy linked to JMdict). The packs credit both and are CC BY-SA 4.0.
 
 The bundled **JLPT words (approximate)** are labelled "≈ N5" … "≈ N1". About 7,100 words keep Waller's level; 43 reviewed overrides come first (counters such as 枚 and 回 at ≈ N5, 自信 at ≈ N3). About 630 basic textbook words (days of the week, food, places in town, family, basic verbs and adjectives; written for qinqin under CC BY 4.0 and reviewed by teacher agents) have their ≈ N5 or ≈ N4 level set directly, even where Waller lists them elsewhere. The about 2,300 other words are qinqin's estimate: a level mainly from how often the word is used (the Jiten frequency rank, with the cuts fitted to agree with Waller's levels), one or two levels easier when JMdict marks it as a basic, common word, and at most one level harder for hard kanji; nothing estimated is easier than ≈ N4 except pronouns and conjunctions. Slang, rude and derogatory words, violence and fantasy vocabulary (あいつ, 殺す, 魔法) and about 650 words the reviewing teacher agents found too advanced for beginners are ≈ N3 or harder; grammar pieces, particles, counted amounts (十人), archaic words, noise and about 140 reviewed junk entries are left out. The words and readings are JMdict's. About 10,000 words in all; a word can be a level off. It badges words, offers level sessions and level decks, and groups the character map like any level list. The method and its checks: `docs/sources.md`; the generators read OpenJLPT from a clone kept outside the repository.
 
@@ -87,7 +90,7 @@ The radical lookup uses data already bundled: Unihan's radical numbers (Chinese)
 
 ## Hanzi and kanji font packs
 
-Font packs (Sans, Serif and Kai faces: Noto Sans/Serif SC, TC and JP, LXGW WenKai, Klee One, all SIL Open Font License 1.1) are never committed or built into the image. An administrator builds one with `npm --prefix scripts/fonts ci` and then `node scripts/prepare-font-pack.mjs --source <id> --out plugins/data-fonts/<id>`, from a pinned upstream file whose hash and licence text the script checks, and installs it like any pack (upload in Settings → Data, or `qinqin seed --packs plugins/data-fonts`). The slices are modified versions under the OFL, so they are renamed `qinqin <Face> <SC|TC|JP>`; each pack carries the original licence text and an attribution, and the Sources page credits it. Details: `docs/sources.md`, "Hanzi and kanji font packs".
+Font packs (Sans, Serif and Kai faces: Noto Sans/Serif SC, TC and JP, LXGW WenKai, Klee One, all SIL Open Font License 1.1) are never committed or built into the image. An administrator builds one with `npm --prefix scripts/fonts ci` and then `node scripts/prepare-font-pack.mjs --source <id> --out plugins/data-fonts/<id>`, from a pinned upstream file whose hash and licence text the script checks, and installs it like any pack (upload in Server admin → Packs, or `qinqin seed --packs plugins/data-fonts`). The slices are modified versions under the OFL, so they are renamed `qinqin <Face> <SC|TC|JP>`; each pack carries the original licence text and an attribution, and the Sources page credits it. Details: `docs/sources.md`, "Hanzi and kanji font packs".
 
 ## Example sentences (Tatoeba)
 
@@ -117,6 +120,35 @@ Read the report (records by kind, entries without a recognised glyph origin and 
 
 **Any language:** `go run ./tools/wiktionary dictionary --extract <name> --id <pack-id> --name <title>` converts another pinned extract (add it to `pin.json` with its kaikki.org name, language code and URL, then `pin --extract <name>`) into a dictionary pack in the `json` format under `plugins/upstream/wiktionary/packs/`, which `qinqin seed --packs` or an upload installs. Nothing of it is bundled in v0.10.0 (#201).
 
+## The natural voice (Kokoro speech packs)
+
+The natural voice speaks with hexgrad's **Kokoro-82M** models: v1.0 for Japanese (`kokoro-ja`, voices `jf_alpha` and
+`jm_kumo`) and v1.1-zh for Chinese (`kokoro-zh`, voices `zf_001` and `zm_010`), in onnx-community's ONNX conversions at
+fixed commits, under the **Apache License 2.0**. The Japanese pack also holds jpreprocess's build of the naist-jdic
+dictionary (Nara Institute of Science and Technology, BSD-3-Clause style), so its licence reads "Apache-2.0 AND
+BSD-3-Clause". The packs are never committed, bundled or in the image: the server downloads the pinned files when an
+administrator installs them ([Data packs on the server](Admin-data-packs#the-natural-voice-speech-packs)), and each
+carries `LICENSE`, `ATTRIBUTION.md` and, for Japanese, the dictionary's notices.
+
+- **Training data credits** (quoted from the model cards in each pack's `ATTRIBUTION.md` and on the Sources page):
+  Kokoro v1.0 was trained in part on CC BY audio, Koniwa (`tnc`, CC BY 3.0) and SIWIS (CC BY 4.0); the Chinese data of
+  v1.1-zh was granted by LongMaoData.
+- **Synthetic training audio:** both model cards say synthetic audio made with other speech models entered the
+  training mix. That is a note on provenance, not a licence term on you; it is stated, not hidden.
+- **The code that runs them:** the speech front ends in the server are a Go port of misaki (Apache-2.0, its Chinese
+  rules from PaddleSpeech, its Japanese path from cutlet, MIT) and keep Apache-2.0, an exception to qinqin's MIT code;
+  the speech engine (MIT) uses jpreprocess (BSD-3-Clause) and `ort` (MIT OR Apache-2.0), and the image's ONNX Runtime
+  (MIT) comes with abseil-cpp (Apache-2.0), protobuf (BSD-3-Clause, with utf8_range, MIT) and re2 (BSD-3-Clause).
+  The image carries their licence texts in `/usr/share/licenses/qinqin-speech/`.
+- **Left out on purpose:** misaki's word list `ja_words.txt` (no stated source), the phrase tables of pypinyin and
+  phrase-pinyin-data (scraped and partly from CC-CEDICT) and sherpa-onnx's repack (it carries GPL espeak-ng data).
+  Chinese readings come from the card or your installed dictionaries. Spanish has no natural voice: every Spanish
+  front end available is GPL espeak-ng. Supertonic was not taken: its model licence (OpenRAIL-M) restricts use.
+
+The voices were graded C (Japanese) and D (Mandarin) when they were first checked; the owner accepted them as a model
+to compare your speech with. Details and the pinned files: `docs/sources.md`, "Speech packs (natural voice)", and
+`LICENSING.md`.
+
 ## Credits and the Sources page
 
 The Sources page is public because the CTI Legal Notice asks that the source be shown where the content is, and every credit should be reachable by anyone; its API calls (`GET /api/dictionaries`, `/api/frequency-packs`, `/api/schemes` and the other pack lists) are public too. It is built from data, not hard-coded text:
@@ -124,6 +156,7 @@ The Sources page is public because the CTI Legal Notice asks that the source be 
 - **Packs**: each installed pack's manifest `license`, `attribution` and optional `notice`. The notice is plain text: paragraphs separated by a blank line, links only as `[text](https://…)` (https only; anything else stays plain text), at most 4,000 bytes. The server validates it on import (`server/internal/pack/notice.go`) and the page renders it with `apps/web/src/lib/sources/notice.ts` (no HTML).
 - **Features**: a core feature lists the third-party material it ships or fetches in the optional `sources` of its definition (`FeatureDef.sources`, `apps/web/src/lib/features/*/manifest.ts`), each a `SourceCredit` with `name` and optional `url`, `license`, `attribution`, `notice`, `licenseTexts` and `lang` (`apps/web/src/lib/sources/credits.ts`). The page shows them under the feature's name.
 - **Core**: material built into the app itself, shared by several features, is listed once in `apps/web/src/lib/sources/coreCredits.ts`. A licence text that ships with the app goes into `apps/web/static/` and is named in the credit's `licenseTexts`.
+- **Natural voice** (`/sources#sources-speech`): the speech packs the server speaks with (from `GET /api/speech`, for a signed-in visitor) and the models, front ends and engine behind them, listed in `speechCredits` in `apps/web/src/lib/sources/coreCredits.ts`. A test keeps that list and the "Speech packs" section of `docs/sources.md` naming the same credits.
 
 **Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
 

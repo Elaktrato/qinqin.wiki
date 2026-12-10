@@ -77,7 +77,7 @@ Let them pass unchanged and do not add a second copy of any of them:
   new browser is worth a bug report.
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`,
   `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` and a `Permissions-Policy`
-  that allows only the camera, keeping the screen awake, the clipboard, sharing, full screen and passkeys.
+  that allows only the camera, the microphone (speaking practice), keeping the screen awake, the clipboard, sharing, full screen and passkeys.
 - **`Strict-Transport-Security: max-age=31536000`** when `QINQIN_PUBLIC_URL` is an `https://` address, whatever the
   proxy forwards (behind a TLS proxy qinqin itself sees plain HTTP). Without it, or with an `http://` address, no
   HSTS is sent, so a plain-HTTP home server keeps working. It covers this host only (no `includeSubDomains`); once a
@@ -136,6 +136,7 @@ All in memory unless noted, per user unless noted.
 | Personal access tokens | 120 requests at once, then one every half second, shared by all of a user's tokens; creating tokens 10, then one every 6 minutes |
 | AI provider calls | 30 per rolling hour across all providers, one in flight (stored in the database) |
 | Journal photos | 30 uploads an hour, 10 pending; offline reads 60 an hour |
+| Client error reports (`POST /api/client-errors`, #490) | 20 an hour per account (429 `rate_limited` with `Retry-After`); the app sends at most 5 a page load |
 | Data package downloads | 2 at a time (429 `download_busy`, `Retry-After: 5`) |
 | Staged pack uploads (admin) | 3 at a time for the server |
 | Dictionary lookups and tap segmentation (`GET /api/lookup`, `GET /api/segment/at`, public) | 300 at once per client address, then 20 a second (429 `rate_limited` with `Retry-After`) |
